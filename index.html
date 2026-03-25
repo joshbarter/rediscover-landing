@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Free Strategy Call | Rediscover Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-dark: #1a1a1a;
+    --brand-blue: #064c81;
+    --brand-mid: #0a5a96;
+    --brand-yellow: #FFDE01;
+    --brand-green: #2E8102;
+    --brand-green-dark: #236101;
+    --brand-card: #2D2D2D;
+    --brand-card2: #252525;
+    --grid-line: rgba(255,255,255,0.04);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255,255,255,0.72);
+    --text-muted: rgba(255,255,255,0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--brand-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── GRID TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: relative;
+    top: auto;
+    z-index: 100;
+    background: #064c81;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .nav-logo img { height: 44px; width: auto; }
+
+
+
+  .nav-cta {
+    background: var(--brand-green);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .nav-cta:hover { background: var(--brand-green-dark); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(6,76,129,0.88) 0%, rgba(26,26,26,0.97) 100%),
+      url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+    padding: 64px 20px 72px;
+    text-align: center;
+  }
+
+  .who-card-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,222,1,0.2);
+  }
+
+  .service-card-photo {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .proof-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255,222,1,0.3);
+    flex-shrink: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .proof-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(245,196,0,0.12);
+    border: 1px solid rgba(245,196,0,0.3);
+    color: var(--brand-yellow);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(42px, 8vw, 80px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 .yellow { color: var(--brand-yellow); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.55;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    background: var(--brand-green);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    padding: 18px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+  }
+
+  .btn-primary:hover { background: var(--brand-green-dark); transform: translateY(-1px); }
+
+  .hero-micro {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .trust-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px 32px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .trust-badge-icon {
+    width: 28px;
+    height: 28px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    padding: 60px 20px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .stat-card {
+    background: var(--brand-card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 6vw, 54px);
+    font-weight: 900;
+    color: var(--brand-yellow);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+
+  /* ── WHO WE HELP ── */
+  .who {
+    padding: 60px 20px;
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-yellow);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .section-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-heading .yellow { color: var(--brand-yellow); }
+
+  .section-sub {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 540px;
+    margin: 0 auto 40px;
+  }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .who-card {
+    background: var(--brand-card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .who-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(245,196,0,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .who-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .who-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ── PAIN vs GAIN ── */
+  .pain-gain {
+    padding: 60px 20px;
+  }
+
+  .pg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .pg-card {
+    background: var(--brand-card);
+    border-radius: 12px;
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .pg-card.pain { border-top: 3px solid rgba(220,60,60,0.5); }
+  .pg-card.gain { border-top: 3px solid var(--brand-green); }
+
+  .pg-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+  }
+
+  .pg-card.pain .pg-card-title { color: rgba(220,100,100,1); }
+  .pg-card.gain .pg-card-title { color: var(--brand-green); }
+
+  .pg-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .pg-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .pg-list li .icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    margin-top: 1px;
+    font-weight: 700;
+  }
+
+  .pain .icon { background: rgba(220,60,60,0.15); color: rgba(220,100,100,1); }
+  .gain .icon { background: rgba(58,181,74,0.15); color: var(--brand-green); }
+
+  /* ── WHAT YOU GET ── */
+  .services {
+    padding: 60px 20px;
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--brand-card2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .service-card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ── VIDEO SECTION ── */
+  .video-section {
+    padding: 60px 20px;
+    background: rgba(6,76,129,0.08);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .video-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .video-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-yellow);
+    padding-left: 2px;
+  }
+
+  .video-embed {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: #000;
+  }
+
+  .video-embed iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  @media (max-width: 640px) {
+    .video-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── FORM SECTION ── */
+  .form-section {
+    padding: 72px 20px;
+    text-align: center;
+  }
+
+  .form-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .form-card {
+    background: var(--brand-card);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 16px;
+    padding: 40px 32px;
+    margin-top: 36px;
+  }
+
+  /* ── GHL FORM PLACEHOLDER ── */
+  .ghl-placeholder {
+    background: rgba(255,255,255,0.03);
+    border: 2px dashed rgba(245,196,0,0.3);
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  .ghl-placeholder .ghl-icon { font-size: 36px; margin-bottom: 12px; }
+  .ghl-placeholder h3 { font-size: 18px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+  .ghl-placeholder p { font-size: 14px; line-height: 1.5; max-width: 400px; margin: 0 auto 16px; }
+
+  .ghl-code-block {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--brand-yellow);
+    text-align: left;
+    overflow-x: auto;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* ── SOCIAL PROOF ── */
+  .proof {
+    padding: 60px 20px;
+    background: rgba(255,255,255,0.015);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .proof-card {
+    background: var(--brand-card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .proof-stars { color: var(--brand-yellow); font-size: 15px; letter-spacing: 2px; margin-bottom: 12px; }
+
+  .proof-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .proof-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .proof-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(245,196,0,0.15);
+    border: 1px solid rgba(245,196,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--brand-yellow);
+    flex-shrink: 0;
+  }
+
+  .proof-name { font-size: 14px; font-weight: 600; }
+  .proof-role { font-size: 12px; color: var(--text-muted); }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--brand-dark) 0%, #064c81 100%);
+  }
+
+  .final-cta h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.0;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .final-cta h2 .yellow { color: var(--brand-yellow); }
+
+  .final-cta p {
+    color: var(--text-secondary);
+    font-size: 17px;
+    max-width: 480px;
+    margin: 0 auto 36px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 28px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  footer a { color: var(--text-muted); text-decoration: none; }
+  footer a:hover { color: var(--text-secondary); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-card { padding: 20px 12px; }
+    .stat-number { font-size: 32px; }
+    .who-grid { grid-template-columns: 1fr; }
+    .pg-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .proof-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 28px 20px; }
+    nav { padding: 12px 16px; }
+    .nav-logo-text { font-size: 18px; }
+    .nav-cta { font-size: 13px; padding: 9px 14px; }
+  }
+
+  @media (max-width: 400px) {
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/ZistJ3RBWF7abfXsDVUy/media/a75949f7-e3dc-40cf-9f66-c90f77acec17.png" alt="Rediscover Digital" />
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Free Strategy Call — Limited Spots Available</div>
+    <h1>Stop Burning Ad Spend.<br><span class="yellow">Start Scaling</span> Profitably.</h1>
+    <p class="hero-sub">We build paid ads and funnel systems for coaches, consultants, course creators, and service businesses — so you get more leads, more booked calls, and more revenue. Without the guesswork.</p>
+    <div class="hero-cta-group">
+      <a href="#book-call" class="btn-primary">👉 Book My Free Strategy Call</a>
+      <p class="hero-micro">No obligation. 30 minutes. Real strategy, not a sales pitch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTUP SCRIPT -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const stats = [
+      { el: document.getElementById('stat-revenue'), target: 131, prefix: '$', suffix: 'M+', decimals: 0 },
+      { el: document.getElementById('stat-roas'),    target: 3.9,  prefix: '',  suffix: 'X',  decimals: 1 },
+      { el: document.getElementById('stat-spend'),   target: 40,   prefix: '$', suffix: 'M+', decimals: 0 },
+    ];
+
+    function animateCount(stat) {
+      const duration = 2000;
+      const steps = 60;
+      const increment = stat.target / steps;
+      let current = 0;
+      let step = 0;
+      // Easing: ease-out
+      function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+      const interval = setInterval(function() {
+        step++;
+        const progress = easeOut(step / steps);
+        current = stat.target * progress;
+        const display = stat.decimals > 0 ? current.toFixed(stat.decimals) : Math.floor(current);
+        stat.el.textContent = stat.prefix + display + stat.suffix;
+        if (step >= steps) {
+          stat.el.textContent = stat.prefix + stat.target + stat.suffix;
+          clearInterval(interval);
+        }
+      }, duration / steps);
+    }
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          const stat = stats.find(s => s.el === entry.target);
+          if (stat) {
+            animateCount(stat);
+            observer.unobserve(entry.target);
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+
+    stats.forEach(function(stat) {
+      if (stat.el) observer.observe(stat.el);
+    });
+  });
+</script>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-badge"><div class="trust-badge-icon">📊</div> Meta Business Partner</div>
+    <div class="trust-badge"><div class="trust-badge-icon">🔍</div> Google Partner</div>
+    <div class="trust-badge"><div class="trust-badge-icon">🟡</div> HighLevel Agency Partner</div>
+    <div class="trust-badge"><div class="trust-badge-icon">🔵</div> ClickFunnels Certified</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number" id="stat-revenue">$131M+</div>
+      <div class="stat-label">Revenue Generated for Clients</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="stat-roas">3.9X</div>
+      <div class="stat-label">Average Return on Ad Spend</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="stat-spend">$40M+</div>
+      <div class="stat-label">Total Ad Spend Managed</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE HELP -->
+<section class="who">
+  <div class="container">
+    <p class="section-label">Who This Is For</p>
+    <h2 class="section-heading">Built For <span class="yellow">Serious</span> Businesses</h2>
+    <p class="section-sub">If you're in one of these categories and want more inbound leads on autopilot, this is for you.</p>
+    <div class="who-grid">
+      <div class="who-card">
+        <img class="who-card-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80&auto=format&fit=crop&crop=face" alt="Coach" />
+        <div>
+          <h3>Coaches & Consultants</h3>
+          <p>Fill your calendar with qualified discovery calls — without spending all day on social media.</p>
+        </div>
+      </div>
+      <div class="who-card">
+        <img class="who-card-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80&auto=format&fit=crop&crop=face" alt="Course Creator" />
+        <div>
+          <h3>Course Creators</h3>
+          <p>Scale course enrollments with paid traffic funnels that convert cold audiences into buyers.</p>
+        </div>
+      </div>
+      <div class="who-card">
+        <img class="who-card-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=120&q=80&auto=format&fit=crop&crop=face" alt="Service Business" />
+        <div>
+          <h3>Service Businesses</h3>
+          <p>Generate a consistent stream of inbound leads so you can stop relying on referrals alone.</p>
+        </div>
+      </div>
+      <div class="who-card">
+        <img class="who-card-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&q=80&auto=format&fit=crop&crop=face" alt="Online Educator" />
+        <div>
+          <h3>Online Educators</h3>
+          <p>Put your content in front of your ideal audience using targeted Google and Meta ads.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN vs GAIN -->
+<section class="pain-gain">
+  <div class="container">
+    <p class="section-label">The Difference Is Clear</p>
+    <h2 class="section-heading">Without Us <span class="yellow">vs.</span> With Us</h2>
+    <div class="pg-grid">
+      <div class="pg-card pain">
+        <div class="pg-card-title">❌ Without Rediscover</div>
+        <ul class="pg-list">
+          <li><span class="icon">✕</span> Ad budget wasted on the wrong audience</li>
+          <li><span class="icon">✕</span> Inconsistent lead flow, feast-or-famine cycles</li>
+          <li><span class="icon">✕</span> No visibility into what's actually working</li>
+          <li><span class="icon">✕</span> Funnel that leaks leads at every step</li>
+          <li><span class="icon">✕</span> Hours lost figuring out platform algorithms</li>
+        </ul>
+      </div>
+      <div class="pg-card gain">
+        <div class="pg-card-title">✅ With Rediscover</div>
+        <ul class="pg-list">
+          <li><span class="icon">✓</span> Every dollar tracked and optimized for ROI</li>
+          <li><span class="icon">✓</span> Predictable, scalable inbound lead flow</li>
+          <li><span class="icon">✓</span> Full-funnel transparency with real reporting</li>
+          <li><span class="icon">✓</span> High-converting funnels built and managed for you</li>
+          <li><span class="icon">✓</span> A dedicated team that runs it all DFY</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="services">
+  <div class="container">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-heading">Full-Funnel Growth <span class="yellow">Systems</span></h2>
+    <p class="section-sub">We don't just run ads. We build the entire system that turns strangers into booked calls.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <img class="service-card-photo" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80&auto=format&fit=crop" alt="Meta Ads" />
+        <h3>Meta Ads (Facebook & Instagram)</h3>
+        <p>Precision targeting to your ideal client with creative that stops the scroll and drives action.</p>
+      </div>
+      <div class="service-card">
+        <img class="service-card-photo" src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&q=80&auto=format&fit=crop" alt="Google Ads" />
+        <h3>Google Ads (Search & Display)</h3>
+        <p>Capture high-intent buyers at the exact moment they're searching for what you offer.</p>
+      </div>
+      <div class="service-card">
+        <img class="service-card-photo" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80&auto=format&fit=crop" alt="Funnel Systems" />
+        <h3>Funnel Systems & Landing Pages</h3>
+        <p>High-converting funnels built in HighLevel, ClickFunnels, or your platform of choice.</p>
+      </div>
+      <div class="service-card">
+        <img class="service-card-photo" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80&auto=format&fit=crop" alt="Email and SMS" />
+        <h3>Email & SMS Follow-Up</h3>
+        <p>Automated nurture sequences that turn leads into clients — even while you sleep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof">
+  <div class="container">
+    <p class="section-label">Client Results</p>
+    <h2 class="section-heading">What Our <span class="yellow">Clients</span> Say</h2>
+    <p class="section-sub" style="margin-bottom:36px">Real results from real businesses just like yours.</p>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-text">"Within 60 days of working with Rediscover, we had a 4.2X ROAS on Meta and our calendar was fully booked for the month. Game changer for our coaching business."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=88&q=80&auto=format&fit=crop&crop=face" alt="Jason M." />
+          </div>
+          <div>
+            <div class="proof-name">Jason M.</div>
+            <div class="proof-role">Business Coach</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-text">"I was skeptical about paid ads after burning cash with two other agencies. Rediscover actually showed me the numbers and our course enrollment tripled in 90 days."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=88&q=80&auto=format&fit=crop&crop=face" alt="Sarah R." />
+          </div>
+          <div>
+            <div class="proof-name">Sarah R.</div>
+            <div class="proof-role">Course Creator</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-text">"We were relying 100% on referrals before. Now we have a full inbound system and consistent 12-15 qualified leads every week. Best investment we've made."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=88&q=80&auto=format&fit=crop&crop=face" alt="David L." />
+          </div>
+          <div>
+            <div class="proof-name">David L.</div>
+            <div class="proof-role">Marketing Consultant</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-text">"The funnel they built for us is honestly better than anything I could have done myself. Every step is optimized. Our cost per lead dropped by 60% in the first month."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=88&q=80&auto=format&fit=crop&crop=face" alt="Amanda K." />
+          </div>
+          <div>
+            <div class="proof-name">Amanda K.</div>
+            <div class="proof-role">Online Educator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="video-section">
+  <div class="container">
+    <p class="section-label">See It In Action</p>
+    <h2 class="section-heading">Hear It Straight From <span class="yellow">Our Clients</span></h2>
+    <p class="section-sub">Real business owners share their results working with Rediscover Digital.</p>
+    <div class="video-grid">
+      <div class="video-wrap">
+        <div class="video-label">Why Work With Us</div>
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/S6vKaDtUNMU?rel=0&modestbranding=1" title="Why Work With Rediscover Digital" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="video-wrap">
+        <div class="video-label">Client Testimonial</div>
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/uAeGdeZ1a9c?rel=0&modestbranding=1" title="Client Testimonial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM SECTION -->
+<section class="form-section" id="book-call">
+  <div class="form-wrap">
+    <p class="section-label">Book Your Call</p>
+    <h2 class="section-heading">Let's Build Your <span class="yellow">Growth Engine</span></h2>
+    <p class="section-sub" style="margin-bottom: 0;">Fill out the form below to claim your free 30-minute strategy session. We'll audit your current ads (or lack of), map out your funnel, and show you exactly where the opportunity is.</p>
+
+    <div class="form-card">
+
+      <!-- ═══════════════════════════════════════════════════
+           PASTE YOUR GHL EMBED CODE BELOW THIS COMMENT
+           Replace the entire .ghl-placeholder div below with your GHL iframe or script snippet.
+           ═══════════════════════════════════════════════════ -->
+
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/form/kEkXX7ZJyEF15qmu9W85"
+        style="width:100%;height:1038px;border:none;border-radius:10px"
+        id="inline-kEkXX7ZJyEF15qmu9W85"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="RD Application FORM"
+        data-height="1038"
+        data-layout-iframe-id="inline-kEkXX7ZJyEF15qmu9W85"
+        data-form-id="kEkXX7ZJyEF15qmu9W85"
+        title="RD Application FORM"
+      ></iframe>
+      <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+
+      <!-- ═══════════════════════════════════════════════════
+           END GHL EMBED ZONE
+           ═══════════════════════════════════════════════════ -->
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Ready to <span class="yellow">Scale?</span></h2>
+    <p>Spots are limited. Book your free strategy call before they fill up.</p>
+    <a href="#book-call" class="btn-primary" style="margin: 0 auto; display:inline-block; width:auto; padding: 18px 48px;">Book My Free Call →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Rediscover Digital. All rights reserved. &nbsp;|&nbsp;
+  <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+  <a href="#">Terms of Service</a>
+  </p>
+  <p style="margin-top:8px; font-size:12px;">Results mentioned are not guaranteed and may vary. Individual results depend on many factors.</p>
+</footer>
+
+</body>
+</html>
